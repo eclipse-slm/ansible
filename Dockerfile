@@ -1,6 +1,6 @@
 FROM ubuntu:24.04
 
-ARG ANSIBLE_VERSION=2.17.2
+ARG ANSIBLE_VERSION=2.20.3
 ARG DEBIAN_FRONTEND=noninteractive
 
 ENV pip_packages "ansible"
