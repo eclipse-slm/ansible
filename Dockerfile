@@ -1,6 +1,6 @@
-FROM ubuntu:24.04
+FROM ubuntu:26.04
 
-ARG ANSIBLE_VERSION=2.20.3
+ARG ANSIBLE_VERSION=2.22.1
 ARG DEBIAN_FRONTEND=noninteractive
 
 ENV pip_packages "ansible"
@@ -35,7 +35,7 @@ RUN apt-get update \
 
 # Install docker
 RUN apt-get update \
-    && apt-get install ca-certificates curl \
+    && apt-get install -y ca-certificates curl \
     && install -m 0755 -d /etc/apt/keyrings \
     && curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc \
     && chmod a+r /etc/apt/keyrings/docker.asc \
@@ -51,7 +51,7 @@ RUN apt-get update \
 
 RUN sed -i 's/^\($ModLoad imklog\)/#\1/' /etc/rsyslog.conf
 RUN locale-gen en_US.UTF-8
-RUN sudo rm -rf /usr/lib/python3.12/EXTERNALLY-MANAGED
+RUN rm -f /usr/lib/python3*/EXTERNALLY-MANAGED
 
 RUN pip3 install ansible-core==$ANSIBLE_VERSION
 
