@@ -2,7 +2,7 @@ name: Docker Image
 
 env:
   DOCKER_IMAGE_REPOSITORY: ghcr.io/eclipse-slm/ansible
-  DOCKER_IMAGE_TAG: 2.20.3
+  DOCKER_IMAGE_TAG: 2.22.1
 
 on:
   push:
@@ -20,9 +20,10 @@ jobs:
     - name: Build Docker image
       run: docker build . --file Dockerfile --tag ${{env.DOCKER_IMAGE_REPOSITORY}}:${{env.DOCKER_IMAGE_TAG}}
     - name: Publish Docker image to registry
+      if: github.event_name != 'pull_request'
       uses: elgohr/Publish-Docker-Github-Action@v4
       with:
         registry: ghcr.io
         name: ${{env.DOCKER_IMAGE_REPOSITORY}}:${{env.DOCKER_IMAGE_TAG}}
         username: ${{github.actor}}
-        password: ${{secrets.GITHUB_TOKEN}}
+        password: ${{secrets.GITHUB_TOKEN}}
